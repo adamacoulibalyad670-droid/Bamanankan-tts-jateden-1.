@@ -1,96 +1,44 @@
-# Bamanankan TTS Jateden 1.0
-تطبيق تحويل النص إلى كلام المتقدم للغة البامبارا
-
-**Bamanankan Text-to-Speech (TTS) - Advanced Speech Synthesis Application**
-
----
-
-## 🎯 نظرة عامة | Overview
-
-تطبيق متخصص لتحويل النصوص المكتوبة باللغة البامبارا إلى كلام طبيعي وعالي الجودة بتقنيات متقدمة وقدرات تحكم دقيقة.
-
-An advanced text-to-speech application designed specifically for the Bamanankan language, delivering natural, high-quality speech synthesis with precise control capabilities.
-
----
-
-## ✨ الميزات الرئيسية | Key Features
-
-### 🚀 أداء عالي | High Performance
-- **زمن استجابة منخفض** - Fast response times for real-time speech generation
-- **معالجة فعّالة** - Optimized processing for quick text-to-speech conversion
-- **إنتاجية عالية** - Handle multiple requests efficiently
-
-### 🎙️ جودة صوتية طبيعية | Natural Audio Quality
-- **مخرجات طبيعية** - Natural-sounding speech synthesis
-- **نطق دقيق** - Accurate pronunciation of Bamanankan words and phrases
-- **ديناميكية صوتية** - Dynamic and expressive audio output
-- **استنساخ الأصوات** - Voice cloning and speaker adaptation capabilities
-
-### 🎛️ تحكم دقيق | Precise Control
-- **مطالبات قابلة للتوجيه** - Directive prompts for custom speech generation
-- **علامات صوتية معبرة** - Expressive voice markers for detailed narration control
-- **التحكم في السرد** - Fine-grained control over narrative delivery
-- **إعدادات قابلة للتخصيص** - Customizable parameters for speech characteristics
-
-### 📖 الوقار والثبات | Dignified & Stable Reading
-- **نطق محترم** - Dignified and respectful speech delivery
-- **استقرار صوتي** - Consistent and stable voice output
-- **أسلوب احترافي** - Professional narration style
-- **موثوقية عالية** - Reliable and dependable performance
-
----
-
-## 🛠️ التكنولوجيا | Technology Stack
-
-```
-- Advanced Neural Network Architecture (VITS)
-- Bamanankan Language Processing Engine
-- Real-time Audio Synthesis
-- Voice Adaptation & Cloning Framework
-- Custom Prosody Control System
-- Multi-language Support (Bambara, Boomu, Dogon, Pular, Songhoy, Tamasheq)
-```
-
----
-
-## 🚀 البدء السريع | Quick Start
-
-### المتطلبات | Requirements
-- Python 3.8+
-- PyTorch
-- Transformers library
-- soundfile
-- Dependencies (see requirements.txt)
-
-### التثبيت | Installation
-
-```bash
-git clone https://github.com/adamacoulibalyad670-droid/Bamanankan-tts-jateden-1.
-cd Bamanankan-tts-jateden-1.
-pip install -r requirements.txt
-```
-
-### الاستخدام الأساسي | Basic Usage
-
-```python
 import torch
 import soundfile as sf
 from transformers import VitsModel, AutoTokenizer
 
-# تحديد اللغة
+# Available languages: bambara, boomu, dogon, pular, songhoy, tamasheq
 language = "bambara"
 model_id = "Bamanakan-tts"
 
-# تحميل النموذج والمحلل اللغوي
+# Load model and tokenizer
 tokenizer = AutoTokenizer.from_pretrained(model_id, subfolder=f"models/{language}")
 model = VitsModel.from_pretrained(model_id, subfolder=f"models/{language}")
 
-# تعيين الجهاز
+# Set device
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model = model.to(device)
 
-# تحويل النص إلى كلام
-text = "Nin ye bamanankan nimɔrɔko ɲɛjiralan dafalen ye"
+# Synthesize speech
+text = "Nin ye bamanankan nimɔrɔko ɲɛjiralan dafalen ye. Jateden minnu bɛ bɔ 0 la ka se 10 ma : 0: fu 1: kelen 2: fila (walima fla) 3: saba 4: naani 5: duuru 6: wɔɔrɔ 7: wolonwula (walima wolonwufla) 8: lajɛ 9: 1 conton la code pour les nombres entre 11 Ani 19, 11: tan ni kelen (10 Ani 1) 12: tan ni fila (10 Ani 2) 13: tan ni saba 14: tan ni naani 15: tan ni duuru16: tan ni wɔɔrɔ17: tan ni wolonwula18: tan ni seegin19: tan ni kɔnɔntɔn Tan tɔw bɛɛ kama k’a ta 30 na ka se 90 ma, an bɛ baara kɛ ni daɲɛ fɔlɔ bi- ye min bɛ tugu ɲɔgɔn kɔ ni jateden cayalen ye :20: mugan30: bisaba (Tan ka bɔ 3 la)40: binaani
+50: biduuru
+60: biwɔɔrɔ 
+70:Biwolwula
+80: Biseegin
+90:Bikɔnɔntɔn
+Jatedenba 100: kɛmɛ 
+1 000: Bakelen (walima Wakelen walima Wagakelen) . 
+1 111 : bakelen ani kɛmɛ ni tan ni kelen 
+1 000000: miliyɔn kelen 
+1 111111: miliyɔn kelen ani bakɛmɛ kɛmɛ ni tan ni kelen ani kɛmɛ ni tan ni kelen  
+1 000000000: miliyari kelen
+1 111111111: miliyari kelen ani miliyɔn kelen ni kɛmɛ ni tan ni kelen ani bakɛmɛ kɛmɛ ni tan ni kelen ani kɛmɛ ni tan ni kelen 
+1 000000000000:tiriliyɔni kelen 
+1 111111111111 : tiriliyɔni kelen ani miliyari kelen ni kɛmɛ ni tan ni kelen ani miliyɔn kelen ni kɛmɛ ni tan ni kelen ani bakɛmɛ ni tan ni kelen ani kɛmɛ ni tan ni kelen 
+1,1% : kɛmɛsarada la kelen n'a kunkanfɛn kelen 
+1%: kɛmɛsarada la kelen 
+1001%: kɛmɛsarada la bakelen an'a kunkanfɛn kelen
+A kɛ a ka kalan kɛ lɛrɛ la
+10:30:01 : nɛgɛ kanɲɛ tan tɛmɛnen ye ni sanga bisaba ye ani segɔni kelen  
+18h02:01: nɛgɛ kanɲɛ tan ni seegin tɛmɛnen ye ni sanga fila ye ani segɔni kelen 
+100.000:bakɛmɛ
+2026: bafila ani Mugan ni Wɔɔrɔ 
+Misaliw faralen ɲɔgɔn kancogo gɛlɛnw kanWalisa ka cɛmancɛ nafaw jira, an bɛ o sariya kelen in waleya ni ni farali ye ka kɔn unit ɲɛ:25 : mugan ni duuru (20 ni 5)42 : binaani ni fila (40 ni 2) .Wolonwula biwolonwula bawolonwula bakɛmɛwolonwula An filɛ nin ye yɔrɔ minna n'an ye an sigi k'a layɛ yala an bɛ ka baara min kɛ yala a kɛlen don ka ɲɛ wa ?"
 inputs = tokenizer(text, return_tensors="pt").to(device)
 
 with torch.no_grad():
@@ -99,134 +47,55 @@ with torch.no_grad():
 waveform = output.squeeze().cpu().numpy()
 sample_rate = model.config.sampling_rate
 
-# حفظ الملف الصوتي
+# Save to file
 sf.write("output.wav", waveform, sample_rate)
-```
 
----
+Bambara
+text = "Nin ye bamanankan nimɔrɔko ɲɛjiralan dafalen ye. Jateden minnu bɛ bɔ 0 la ka se 10 ma kelenw tɔgɔ kɛrɛnkɛrɛnnenw bɛ yen minnu bɛ kɛ jɔli ye sigida tɔ la: 0: fu 1: kelen 2: fila (walima fla) 3: saba 4: naani 5: duuru 6: wɔɔrɔ 7: wolonwula (walima wolonwufla) 8: seegin  9: kɔnɔntɔn 
+10: tan 
+Jateden minnu bɛ bɔ 11 fo 19: Walasa ka jatedenw ka kode jɔ 11 ni 19  cɛ, tan (tán) bɛ tali kɛ dakun na ni daɲɛ dorokolen ye ni (o koro ye ko"ani" walima "ni"): 11: tan ni kelen (10 Ani 1) 12: tan ni fila (10 Ani 2) 13: tan ni saba 14: tan ni naani 15: tan ni duuru16: tan ni wɔɔrɔ17: tan ni wolonwula18: tan ni seegin19: tan ni kɔnɔntɔn Tan tɔw bɛɛ kama k’a ta 30 na ka se 90 ma, an bɛ baara kɛ ni daɲɛ fɔlɔ bi- ye min bɛ tugu ɲɔgɔn kɔ ni jateden cayalen ye :20: mugan30: bisaba (Tan ka bɔ 3 la)40: binaani
+50: biduuru
+60: biwɔɔrɔ 
+70:Biwolwula
+80: Biseegin
+90:Bikɔnɔntɔn
+Jatedenba 100: kɛmɛ 
+1 000: Bakelen (walima Wakelen walima Wagakelen) . 
+1 111 : bakelen ani kɛmɛ ni tan ni kelen 
+1 000000: miliyɔn kelen 
+1 111111: miliyɔn kelen ani bakɛmɛ kɛmɛ ni tan ni kelen ani kɛmɛ ni tan ni kelen  
+1 000000000: miliyari kelen
+1 111111111: miliyari kelen ani miliyɔn kelen ni kɛmɛ ni tan ni kelen ani bakɛmɛ kɛmɛ ni tan ni kelen ani kɛmɛ ni tan ni kelen 
+1 000000000000:tiriliyɔni kelen 
+1 111111111111 : tiriliyɔni kelen ani miliyari kelen ni kɛmɛ ni tan ni kelen ani miliyɔn kelen ni kɛmɛ ni tan ni kelen ani bakɛmɛ ni tan ni kelen ani kɛmɛ ni tan ni kelen 
+1,1% : kɛmɛsarada la kelen n'a kunkanfɛn kelen 
+1%: kɛmɛsarada la kelen 
+1001%: kɛmɛsarada la bakelen an'a kunkanfɛn kelen 
+ A kɛ a ka kalan kɛ lɛrɛ la
+10:30:01 : nɛgɛ kanɲɛ tan tɛmɛnen ye ni sanga bisaba ye ani segɔni kelen
+18h02:01: nɛgɛ kanɲɛ tan bi seegin tɛmɛnen ye ni sanga fila ye ani segɔni 
+100.000:bakɛmɛ 
+2026: bafila ani Mugan ni Wɔɔrɔ
+Misaliw faralen ɲɔgɔn kancogo gɛlɛnw kanWalisa ka cɛmancɛ nafaw jira, an bɛ o sariya kelen in waleya ni ni farali ye ka kɔn unit ɲɛ:25 : mugan ni duuru (20 ni 5)42 : binaani ni fila (40 ni 2) .Wolonwula biwolonwula bawolonwula bakɛmɛwolonwula An filɛ nin ye yɔrɔ minna n'an ye an sigi k'a layɛ yala an bɛ ka baara min kɛ yala a kɛlen don ka ɲɛ wa?"
 
-## 📋 اللغات المدعومة | Supported Languages
+# Boomu
+text = "Vunurobe wozomɛ pɛɛ, Poli we zo woro han Deeɓenu wara li Deeɓenu faralo zuun. Lo we baba a lo wara yi see ɓa Zuwifera ma ɓa Gɛrɛkela wa."
 
-| اللغة | الكود |
-|------|------|
-| البامبارا (Bambara) | `bambara` |
-| بومو (Boomu) | `boomu` |
-| دوغون (Dogon) | `dogon` |
-| فولار (Pular) | `pular` |
-| سونغاي (Songhoy) | `songhoy` |
-| تاماشق (Tamasheq) | `tamasheq` |
+# Dogon
+text = "Pɔɔlɔ, kubɔ lugo joo le, bana dɛin dɛin le, inɛw Ama titiyaanw le digɛu, Ama, emɛ babe bɛrɛ sɔɔ sɔi."
 
----
+# Pular
+text = "Miɗo ndaarde saabe Laamɗo e saabe Iisaa Almasiihu caroyoowo wuurɓe e maayɓe oo, miɗo ndaardire saabe gartol makko ka num e Laamu makko"
 
-## 📊 الخصائص الرئيسية | Key Characteristics
+# Songhoy
+text = "Haya ka se beenediyo kokoyteraydi go hima nda huukoy foo ka fatta ja subaahi ka taasi goykoyyo ngu rezẽ faridi se"
 
-| الميزة | الوصف |
-|-------|--------|
-| **جودة الصوت** | 24kHz, 16-bit PCM |
-| **زمن الاستجابة** | < 500ms |
-| **دقة النطق** | تقديم حروف البامبارا بدقة عالية |
-| **استقرار الصوت** | ثابت وموثوق |
-| **دعم الأرقام** | تحويل الأرقام والنسب المئوية |
-| **دعم الوقت** | تحويل صيغ الوقت والتاريخ |
+# Tamasheq
+text = "Toḍă tăfukt ɣas, issăɣră-dd măssi-s n-ašĕkrĕš ănaẓraf-net, inn'-as: 'Ǝɣĕr-dd
 
----
 
-## 🔧 أمثلة الاستخدام | Usage Examples
+ان شاء تطبيق تحويل النص و الأرقام إلى كلام   للغة البامبارا 
 
-### مثال 1: نص بسيط بالبامبارا
-```python
-text = "Jateden ni Bamanankan"
-inputs = tokenizer(text, return_tensors="pt").to(device)
-output = model(**inputs).waveform
-sf.write("output1.wav", output.squeeze().cpu().numpy(), 24000)
-```
+تقنية قوية لتوليد الكلام
 
-### مثال 2: نص يحتوي على أرقام
-```python
-text = "Kɛmɛsarada la bakelen ani kɛmɛ"  # مائة وواحد وعشرون
-inputs = tokenizer(text, return_tensors="pt").to(device)
-output = model(**inputs).waveform
-sf.write("output2.wav", output.squeeze().cpu().numpy(), 24000)
-```
-
-### مثال 3: نص مع صيغ الوقت
-```python
-text = "Nɛgɛ kanɲɛ tan tɛmɛnen ye ni sanga bisaba ye ani segɔni kelen"
-inputs = tokenizer(text, return_tensors="pt").to(device)
-output = model(**inputs).waveform
-sf.write("output3.wav", output.squeeze().cpu().numpy(), 24000)
-```
-
-### مثال 4: معالجة دفعات
-```python
-texts = [
-    "Nin ye bamanankan nimɔrɔko ɲɛjiralan dafalen ye",
-    "Jateden minnu bɛ bɔ 0 la ka se 10 ma",
-    "Bamanankan dɔɔ jateden ɲɛ falen ye"
-]
-
-for i, text in enumerate(texts):
-    inputs = tokenizer(text, return_tensors="pt").to(device)
-    with torch.no_grad():
-        output = model(**inputs).waveform
-    sf.write(f"output_{i}.wav", output.squeeze().cpu().numpy(), 24000)
-```
-
----
-
-## 🎯 حالات الاستخدام | Use Cases
-
-- 📚 **التعليم والتدريب** - Educational content and training materials
-- 🎙️ **البث الإذاعي** - Radio broadcasting and podcasts
-- ♿ **إمكانية الوصول** - Accessibility for visually impaired users
-- 📱 **تطبيقات الهاتف الذكي** - Mobile applications
-- 🎮 **الألعاب والترفيه** - Gaming and entertainment
-- 🏢 **التطبيقات التجارية** - Business applications and IVR systems
-
----
-
-## 🤝 المساهمة | Contributing
-
-نرحب بمساهماتكم! يرجى:
-1. Fork المشروع
-2. إنشاء فرع للميزة الجديدة (`git checkout -b feature/amazing-feature`)
-3. Commit التغييرات (`git commit -m 'Add amazing feature'`)
-4. Push إلى الفرع (`git push origin feature/amazing-feature`)
-5. فتح Pull Request
-
----
-
-## 📄 الترخيص | License
-
-هذا المشروع مرخص تحت رخصة MIT - انظر ملف LICENSE للتفاصيل.
-
----
-
-## 📞 التواصل | Contact
-
-للأسئلة والاستفسارات، يرجى:
-- **فتح مشكلة جديدة**: [Create an Issue](https://github.com/adamacoulibalyad670-droid/Bamanankan-tts-jateden-1./issues)
-- **المناقشات**: [Discussions](https://github.com/adamacoulibalyad670-droid/Bamanankan-tts-jateden-1./discussions)
-
----
-
-## 🙏 الشكر والتقدير | Acknowledgments
-
-شكر خاص لـ:
-- مجتمع البامبارا والتراث اللغوي الأفريقي
-- مكتبة Hugging Face Transformers
-- فريق المساهمين والمختبرين
-
----
-
-## 📚 المراجع | References
-
-- [Hugging Face Transformers Documentation](https://huggingface.co/docs/transformers/)
-- [VITS: A Conditional Variational Autoencoder for Speech Synthesis](https://arxiv.org/abs/2106.06103)
-- [Bamanankan Language Resources](https://en.wikipedia.org/wiki/Bambara_language)
-
----
-
-**Bamanankan TTS Jateden 1.0** - تحويل النصوص إلى كلام بثقة وأناقة وحكمة
-
-*Making Bamanankan voice technology powerful, accessible, and respectful*
+بزمن استجابة منخفض بمخرجات طبيعية ومطالبات قابلة للتوجيه، وعلامات صوتية معبرة جديدة للتحكم الدقيق في السرد وفيها الاستنساخ الأصوات محفظة الاصوات   مع  صوت Kore zephyr Algienlba Charon Leda Puck Umbriel Zubenrlgenubi واصوات المثقفين الاديب أن يقرأ بالوقار والثبات
